@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <!-- Papel antigo das pranchas de Barbosa Rodrigues, gerado por ruído.
+       Ladrilho sem emenda (stitchTiles): pode repetir em qualquer tamanho. -->
+  <filter id="papel" x="0" y="0" width="640" height="640" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <!-- nuvens largas e suaves: o tom do papel sobe e desce, mais amarelo onde escurece -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves="4" seed="7" stitchTiles="stitch" result="n1"/>
+    <feColorMatrix in="n1" type="matrix" result="base" values="
+      0.06 0 0 0 0.916
+      0.09 0 0 0 0.767
+      0.12 0 0 0 0.597
+      0 0 0 0 1"/>
+    <!-- grão fino, um pouco mais forte no azul, como no papel fotografado -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="3" seed="3" stitchTiles="stitch" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" result="grao" values="
+      0.8 0 0 0 0
+      1 0 0 0 0
+      1.25 0 0 0 0
+      0 0 0 0 1"/>
+    <feComposite in="base" in2="grao" operator="arithmetic" k1="0" k2="1" k3="0.11" k4="-0.055" result="papel"/>
+    <!-- manchas de oxidação: um véu mais quente e raro -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="19" stitchTiles="stitch" result="n3"/>
+    <feColorMatrix in="n3" type="matrix" result="oxido" values="
+      0 0 0 0 0.84
+      0 0 0 0 0.60
+      0 0 0 0 0.38
+      0 0.6 0 0 -0.36"/>
+    <!-- pontinhos de sujeira: os vales de um ruído fino -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="1" seed="11" stitchTiles="stitch" result="n4"/>
+    <feColorMatrix in="n4" type="matrix" result="pontos" values="
+      0 0 0 0 0.46
+      0 0 0 0 0.31
+      0 0 0 0 0.20
+      -24 0 0 0 4.9"/>
+    <!-- e pontinhos cor de ferrugem, mais raros -->
+    <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="1" seed="23" stitchTiles="stitch" result="n5"/>
+    <feColorMatrix in="n5" type="matrix" result="ferrugem" values="
+      0 0 0 0 0.76
+      0 0 0 0 0.52
+      0 0 0 0 0.34
+      0 -9 0 0 2.35"/>
+    <feMerge>
+      <feMergeNode in="papel"/>
+      <feMergeNode in="oxido"/>
+      <feMergeNode in="ferrugem"/>
+      <feMergeNode in="pontos"/>
+    </feMerge>
+  </filter>
+  <rect width="640" height="640" filter="url(#papel)"/>
+</svg>

@@ -1,0 +1,58 @@
+/* Os títulos-link dos destaques, as listas "Outros…" e a página de cada projeto, experimento ou texto.
+   As cores vêm de --link e --rule, então tudo funciona no papel e na noite. */
+
+/* Destaques da homepage: o título é o link, sublinhado na cor dos links, como nas listas. */
+.titulo-link { color: inherit; text-decoration-line: underline; text-decoration-color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.titulo-link:hover { text-decoration-thickness: .1em; }
+
+/* "Outros…" fecha cada seção da homepage. Em #projetos fica dentro da .wrap da sequência; nas outras é a própria
+   .wrap. */
+.project-sequence > .item-others { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.item-others.wrap { margin-block-start: clamp(2.5rem, 6vw, 5rem); }
+.item-others-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block-end: 1.1rem; }
+.item-others-head .text-link { margin-top: 0; }
+
+/* Uma linha por item; a linha inteira é o link para a área. Cada linha é uma grade própria, então as colunas
+   não podem depender do conteúdo (auto, min-content): só frações de largura zero alinham todas as linhas.
+   A segunda linha da grade absorve a altura do resumo, e a área fica logo abaixo do título. */
+.item-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.item-list li { border-bottom: 1px solid var(--rule); }
+.item-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "title summary" "area summary";
+  align-items: baseline;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: 1.05rem;
+  color: inherit;
+  text-decoration: none;
+}
+/* O título é o link visível da linha: sublinhado na cor dos links, mais grosso no hover. */
+.item-list-title { grid-area: title; font: 400 var(--type-section-title)/var(--lh-section) var(--serif); letter-spacing: var(--ls-section);
+  text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.item-list-area { grid-area: area; align-self: start; margin-top: .35rem; font: var(--type-small)/var(--lh-small) var(--mono); color: var(--link); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.item-list-summary { grid-area: summary; max-width: 60ch; }
+.item-list a:is(:hover, :focus-visible) .item-list-title { text-decoration-thickness: .1em; }
+
+/* Filtro das páginas de coleção: só aparece quando areas.js carrega; sem JS a lista completa continua ali. */
+.item-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; margin-block-end: 1.6rem; }
+.item-filter label { flex-basis: 100%; font: var(--type-small)/var(--lh-small) var(--mono); color: var(--link); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.item-filter input { width: min(100%, 26rem); padding: .65rem .8rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper-raised); color: var(--ink); font: inherit; }
+
+/* Área: material publicado, links, relacionados e a volta para a coleção, numa coluna. */
+.dossier-materials { max-width: 46rem; }
+.dossier-materials h2 { margin-block-end: var(--space-2); }
+.dossier-materials h2.dossier-related { margin-block-start: var(--space-4); }
+.material-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.material-list li { padding-block: .95rem; border-bottom: 1px solid var(--rule); }
+.material-list li > p + p { margin-top: .3rem; }
+.material-meta { font: var(--type-small)/var(--lh-small) var(--mono); color: var(--link); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.material-list a { font-weight: 600; }
+.material-source { font-size: var(--type-small); }   /* o campo "fonte" de um material */
+.dossier-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: var(--space-2); }
+
+@media (max-width: 42rem) {
+  .item-list a { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "title" "area" "summary"; }
+  .item-list-summary { margin-top: .45rem; }
+}

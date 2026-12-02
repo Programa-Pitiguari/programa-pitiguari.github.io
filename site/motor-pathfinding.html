@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Visualizador de pathfinding · Programa Pitiguari</title><link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48"/><link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32"/><link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png"/><link rel="stylesheet" href="sistema/tokens.css"/><link rel="stylesheet" href="sistema/style.css"/><link rel="stylesheet" href="demos/pathfinding/css/demo.css"/><link rel="stylesheet" href="sistema/motor.css"/><script type="module" src="demos/pathfinding/js/main.js"></script></head><body class="motor night">
+<div class="controlbar">
+    <h1>Visualizador de pathfinding</h1>
+
+    <div class="controls">
+      <div class="field">
+        <label for="algorithm">algoritmo</label>
+        <select id="algorithm">
+          <option value="astar">A*</option>
+          <option value="dijkstra">Dijkstra</option>
+          <option value="bfs">BFS</option>
+          <option value="jps">JPS</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="speed">velocidade</label>
+        <input type="range" id="speed" min="1" max="100" value="70">
+      </div>
+
+      <button id="visualize-btn" class="primary">visualizar</button>
+      <button id="stop-btn" class="danger" disabled>parar</button>
+
+      <div class="field">
+        <label for="maze-method">labirinto</label>
+        <select id="maze-method">
+          <option value="backtrack">recursive backtracking (perfeito)</option>
+          <option value="division">recursive division</option>
+          <option value="random">paredes aleatórias</option>
+        </select>
+      </div>
+      <button id="maze-btn">gerar labirinto</button>
+      <button id="clear-walls-btn">limpar paredes</button>
+      <button id="reset-btn">reset</button>
+
+      <div class="field">
+        <label for="benchmark-runs">execuções</label>
+        <input type="number" id="benchmark-runs" min="1" max="200" value="20">
+      </div>
+      <button id="benchmark-btn">benchmark</button>
+    </div>
+  </div>
+
+  <main tabindex="0" aria-label="Área rolável da grade de pathfinding">
+    <div id="grid-container" aria-label="grade de pathfinding, clique e arraste para desenhar paredes"></div>
+  </main>
+
+  <footer class="statusbar">
+    <div class="legend">
+      <span class="legend-item"><i class="swatch start"></i>início</span>
+      <span class="legend-item"><i class="swatch end"></i>fim</span>
+      <span class="legend-item"><i class="swatch wall"></i>parede</span>
+      <span class="legend-item"><i class="swatch visited"></i>visitado</span>
+      <span class="legend-item"><i class="swatch path"></i>caminho</span>
+      <span class="legend-item"><i class="swatch corner"></i>canto diagonal</span>
+    </div>
+    <div class="stats">
+      <span id="visited-count">nós visitados: 0</span>
+      <span id="path-length" role="status">caminho: -</span>
+    </div>
+  </footer>
+
+  <section id="benchmark-view" hidden tabindex="0" aria-label="Resultados do benchmark">
+    <div class="benchmark-header">
+      <h2>Resultados do benchmark</h2>
+      <button id="back-btn"><span class="seta" aria-hidden="true"><svg viewBox="0 0 10 10" width="1em" height="1em" focusable="false"><path d="M8.2 5H1.8M4.6 2.2 1.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></span> voltar</button>
+    </div>
+    <p class="benchmark-meta" id="benchmark-meta"></p>
+    <table id="benchmark-table">
+      <thead>
+        <tr>
+          <th>algoritmo</th>
+          <th>nós visitados (média)</th>
+          <th>tempo total ms (média)</th>
+          <th>tempo busca ms (média)</th>
+          <th>tempo reconstrução ms (média)</th>
+          <th>caminho (média)</th>
+          <th>falhas</th>
+        </tr>
+      </thead>
+      <tbody id="benchmark-tbody"></tbody>
+    </table>
+  </section>
+</body></html>

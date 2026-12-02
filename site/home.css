@@ -1,0 +1,105 @@
+.transition-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, .43fr) minmax(0, 1fr);
+  grid-template-areas: "plant intro" "plant projects";
+  align-items: start;
+  column-gap: clamp(1.5rem, 4.8vw, 5rem);
+}
+
+.transition-grid .opening-heading {
+  grid-area: intro;
+  padding-block: clamp(3.5rem, 6.7vw, 6.5rem) clamp(4rem, 9vw, 8.25rem);
+}
+
+/* A abertura da homepage é o único lugar do --type-display. */
+.transition-grid .opening-heading h1 { font-size: var(--type-display); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+.transition-grid .specimen { position: static; margin-block: 2rem; }
+.botanic-window svg { display: block; width: min(100%, 40vh); height: auto; margin-inline: auto; }
+
+.project-entrance {
+  grid-area: projects;
+  min-width: 0;
+  padding: clamp(1.7rem, 4.3vw, 4rem);
+  padding-inline-end: 0;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax 0 0);
+}
+
+.project-index {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1.5rem;
+  padding-block-end: 1.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-index nav { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; font-size: var(--type-small); }
+.project-index nav a:hover { text-decoration-thickness: .13em; }
+.project-copy p:not(.eyebrow) { margin-top: .9rem; max-width: 54ch; }
+
+.landscape-plate {
+  margin-block-start: clamp(1.1rem, 2.8vw, 2.55rem);
+  margin-inline-start: calc(-1 * clamp(.4rem, 1.8vw, 1.6rem));
+}
+
+.landscape-plate img { width: 100%; border: 1px solid var(--canopy); }
+.project-record { margin-top: 1.05rem; }
+.project-record summary { width: fit-content; color: var(--link); padding-block: .55rem; font-weight: 600; }
+.project-record summary:hover { text-decoration: underline; }
+.landscape-records { display: grid; gap: 1.25rem; margin-block-start: .7rem; }
+.landscape-records a, .formalization a { display: inline-block; vertical-align: top; }
+.formalization { margin-top: .65rem; }
+
+.project-sequence > article {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 3.2vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+
+.project-sequence > article:last-child { border-bottom: none; }
+.project-sequence > article h3 { font-size: var(--type-page-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
+/* As proporções entre o texto e a figura de cada projeto. */
+.project-proofs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); }
+.project-objects { grid-template-columns: minmax(0, 1.08fr) minmax(0, .78fr); }
+.project-writing { grid-template-columns: minmax(0, 1.09fr) minmax(0, .85fr); }
+.project-writing .project-copy { grid-column: 2; grid-row: 1; }
+.writing-plate { grid-column: 1; grid-row: 1; }
+
+.commutation-plate { color: var(--canopy); }
+.commutation-plate figcaption { color: var(--ink); }
+.commutation-plate figcaption span { white-space: nowrap; }
+.commutation-plate svg, .object-plate svg, .writing-plate svg { width: 100%; height: auto; display: block; }
+.clever-plate img { width: 100%; border: 1px solid var(--canopy); }
+.object-plate { background: var(--night); color: var(--paper); padding: clamp(.7rem, 2.2vw, 1.6rem); }
+.writing-plate svg { stroke: var(--ink); }
+.writing-plate .current-stroke { stroke: var(--flower); }
+.experiment-region { padding-block: clamp(2.5rem, 6.8vw, 6rem); }
+.experiment-region .text-link { margin-top: .8rem; }
+.experiment-region figure { max-width: 34rem; justify-self: end; }
+.experiment-region img { border: 1px solid var(--rule); }
+
+@media (max-width: 42rem) {
+  .transition-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "plant" "projects";
+  }
+
+  .transition-grid .opening-heading { padding-block: 2.7rem 1.4rem; }
+  .transition-grid .specimen { margin-block: 0 1.6rem; }
+  .botanic-window { height: 24rem; overflow: hidden; }
+  .botanic-window svg { width: min(100%, 16rem); }
+
+  .project-entrance {
+    padding: 1.6rem 0 1.9rem;
+    clip-path: inset(0 calc(-1 * var(--gutter)));
+  }
+
+  .landscape-plate { margin-inline-start: 0; }
+  .project-proofs, .project-objects, .project-writing { grid-template-columns: minmax(0, 1fr); }
+  .project-writing .project-copy, .writing-plate { grid-column: auto; grid-row: auto; }
+  .experiment-region figure { justify-self: start; }
+}

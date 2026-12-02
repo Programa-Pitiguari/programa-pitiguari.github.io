@@ -1,0 +1,148 @@
+/* Folha base do site. Cada tamanho de fonte vem de um token de tokens.css: não declarar font-size com valor próprio. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 6rem; }
+:root { --altura-menu: 4.4rem; }   /* altura do menu fixo: a folga do que fica preso abaixo dele */
+body { margin: 0; color: var(--ink); background: var(--paper); font: var(--type-body)/var(--lh-body) var(--sans); }
+/* Páginas curtas: a página ocupa pelo menos a altura da tela e o main cresce, então o rodapé fica no pé da tela, no
+   fluxo normal, sem faixa de papel embaixo. Só nas páginas com o rodapé institucional (a bancada do pathfinding tem
+   layout próprio). */
+body:has(> .site-footer) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body:has(> .site-footer) > main { flex: 1 0 auto; }
+code, pre, kbd, samp { font-family: var(--mono); }
+strong, b { font-weight: 600; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font: 400 1em/var(--lh-title) var(--serif); text-wrap: balance; }
+h1 { font-size: var(--type-page-title); letter-spacing: var(--ls-title); }
+h2, h3 { font-size: var(--type-section-title); line-height: var(--lh-section); letter-spacing: var(--ls-section); }
+p { max-width: 66ch; }
+a { color: var(--link); text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; }
+button, summary { cursor: pointer; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+body, .paper { --link: var(--paper-link); --focus: var(--paper-link); --rule: var(--rule-light); }
+.night { --link: var(--night-link); --focus: var(--paper); --rule: var(--rule-dark); color: var(--paper); background: var(--night); }
+.paper { color: var(--ink); background: var(--paper); }
+.wrap { width: min(calc(100% - var(--gutter) * 2), var(--page)); margin-inline: auto; }
+.section { padding-block: var(--section); }
+.eyebrow { font: var(--type-small)/var(--lh-small) var(--mono); color: var(--link); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.meta, figcaption { font: var(--type-small)/var(--lh-small) var(--sans); }
+.eyebrow + :is(h1, h2, h3) { margin-block-start: var(--space-1); }
+.standfirst { margin-block-start: var(--space-2); max-width: 46ch; }
+.section-head { margin-block-end: clamp(1.5rem, 4vw, 3rem); }
+.section-head p:not(.eyebrow) { margin-top: .85rem; }
+.skip { position: fixed; top: .6rem; left: .6rem; z-index: 5; background: var(--paper); color: var(--ink); padding: .8rem 1rem; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+
+.masthead { border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }   /* o menu acompanha a leitura */
+.masthead .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.5rem; padding-block: 1rem; }
+.brand { color: inherit; text-decoration: none; font: 600 var(--type-small)/1.3 var(--sans); }
+.brand span { align-self: center; color: var(--link); margin-left: .45rem; font: var(--type-small) var(--mono); }
+.masthead nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(.65rem, 2vw, 1.75rem); margin-inline-start: auto; }
+.masthead nav a { color: inherit; font-size: var(--type-small); padding-block: .4rem; text-decoration-thickness: 1px; text-decoration-line: none; }
+.masthead nav a:is(:hover,[aria-current="page"],[aria-current="location"]) { text-decoration-line: underline; text-decoration-color: var(--signal); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; margin-top: 1.9rem; }
+.action { display: inline-flex; align-items: center; justify-content: center; min-height: 2.8rem; padding: .65rem .95rem; border: 1px solid currentColor; font: 600 var(--type-small)/var(--lh-small) var(--sans); text-decoration: none; }
+.action--primary { color: var(--ink); background: var(--signal); border-color: var(--signal); }
+.action--primary:hover { background: var(--paper); border-color: var(--ink); }
+.night .action--primary:hover { border-color: var(--paper); }
+.action--quiet:hover { text-decoration: underline; }
+
+/* Abertura da homepage (o grid está em home.css). */
+.specimen { grid-area: plant; position: sticky; top: 1.25rem; align-self: start; text-align: center; }
+.opening-heading h1 em { display: block; font-weight: inherit; }
+.opening-heading .standfirst { max-width: 34ch; }
+
+.text-link { display: inline-block; padding-block: .3rem; font-weight: 600; }
+.text-link:hover { text-decoration-thickness: .14em; }
+
+.split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.plate img { width: 100%; }
+.split p:not(.eyebrow) { margin-top: .75rem; }
+figcaption { padding-top: .65rem; }
+.plate--small { width: min(100%, 15rem); justify-self: end; }
+.about-footer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(8rem, .32fr); align-items: center; gap: clamp(1.25rem, 5vw, 5rem); }
+.about-footer p:not(.eyebrow) { margin-top: .8rem; }
+.site-footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; }
+.site-footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.35rem; }
+.site-footer a { font-size: var(--type-small); }
+.site-footer .copyright { flex-basis: 100%; opacity: .72; }   /* o copyright, numa linha própria no fim */
+
+/* Páginas internas: cabeçalho baixo; o espaço antes de um título é ao menos 1,5 vez o espaço depois. */
+.page-intro { padding-block: clamp(2rem, 1.2rem + 3vw, 3.5rem); }
+.page-intro + .section { padding-block: clamp(2rem, 1.2rem + 3vw, 3.5rem) clamp(3rem, 2rem + 4vw, 5rem); }
+.page-intro .split { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.page-intro .meta { margin-top: 1.1rem; }
+.page-intro .actions { margin-top: var(--space-3); }
+.evidence { border: 1px solid var(--rule); padding: .55rem; }
+.evidence img { width: 100%; }
+.evidence figcaption { padding: .6rem .25rem .25rem; }
+.prose { width: min(100%, 67ch); }
+.wrap.prose { width: min(calc(100% - var(--gutter) * 2), 67ch); }   /* quando a prosa é a própria .wrap, mantém as margens laterais */
+.prose > * + * { margin-block-start: 1.35rem; }
+.prose > h2 { margin-block-start: var(--space-4); }
+.prose > h2:first-child { margin-block-start: 0; }   /* o respiro do topo já vem da seção */
+.prose > h2 + * { margin-block-start: var(--space-2); }
+.prose p { max-width: none; }
+.letter-reading article { margin-inline: auto; line-height: var(--lh-reading); }
+.assina { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.note-panel { background: var(--paper-raised); border-left: .25rem solid var(--canopy); padding: 1.35rem; }
+.note-panel p + p { margin-top: .7rem; }
+.demo .text-link { margin-top: 1rem; }
+.demo details { margin-top: 1.5rem; }
+.demo summary { width: fit-content; color: var(--link); font-weight: 600; padding: .75rem 0; }
+.demo iframe { display: block; width: 100%; height: clamp(34rem, 78vh, 52rem); border: 1px solid var(--rule); margin-top: .75rem; background: var(--night); }
+.diagram svg { display: block; width: 100%; height: auto; color: var(--canopy); }
+.dossier-back { margin-top: var(--space-4); }
+
+/* Créditos: ficha de cada obra (rótulo e valor), em duas colunas; no celular, uma. */
+dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr); align-items: baseline; gap: .25rem 1.25rem; }
+.prose > p + .ficha { margin-block-start: var(--space-1); }
+.ficha dt { font-size: var(--type-small); line-height: var(--lh-small); color: var(--link); }
+.ficha dd { margin: 0; }
+
+/* Colaboradores (colaboradores/colaboradores.py), dentro de Sobre: lista editorial, sem cartões; foto opcional. */
+.colaboradores { margin-top: var(--space-4); }
+.colaboradores > .item-others-head { margin-block-end: var(--space-2); }   /* o título "Colaboradores", com o link */
+.colaboradores--pagina { margin-top: 0; }
+.colaboradores--pagina .pessoas { max-width: 46rem; }
+.colaboradores--pagina > .eyebrow:first-child { margin-top: 0; }
+.colaboradores .eyebrow { margin-block: var(--space-3) var(--space-1); }
+.pessoas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pessoas li { display: flex; gap: 1rem; align-items: start; padding-block: .9rem; border-bottom: 1px solid var(--rule); }
+.pessoa-foto { width: 4rem; height: 4rem; object-fit: cover; flex: none; border: 1px solid var(--rule); }
+.pessoas:has(.pessoa-foto) li > div:only-child { margin-inline-start: 5rem; }   /* sem foto: o nome fica na coluna dos outros */
+.colaboradores .pessoas p { margin-top: 0; }
+.colaboradores .pessoas p + p { margin-top: .25rem; }
+
+@media (max-width: 42rem) {
+  .split, .page-intro .split { grid-template-columns: minmax(0, 1fr); }
+  .specimen { position: static; }
+  .plate--small { justify-self: start; }
+  .about-footer { grid-template-columns: minmax(0, 1fr); }
+  dl.ficha { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ficha dd + dt { margin-top: .5rem; }
+  .masthead .wrap { padding-block: .8rem; }
+  .masthead nav { width: 100%; margin-inline-start: 0; }
+  /* Em tela estreita o menu quebra em várias linhas: fica no fluxo da página, sem encobrir a leitura nem os títulos. */
+  .masthead { position: static; }
+  html { scroll-padding-top: var(--space-3); }
+}
+
+/* Controle de movimento do site (motion.js): discreto, alvo de 36 px, estado pelo ícone e pelo rótulo. */
+.motion-control { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid currentColor; background: transparent; color: inherit; opacity: .8; cursor: pointer; }
+.motion-control:hover { opacity: 1; }
+.motion-control svg { width: .8rem; height: .8rem; fill: currentColor; }
+[data-motion="paused"] [data-decorative] { animation-play-state: paused; }
+
+/* Setas em SVG, em currentColor e com tamanho em em. No título que é link ("Outros projetos ↗"), a seta é pequena,
+   na cor dos links e com o pé na altura das maiúsculas; no hover e no foco, o sublinhado fino e a seta na diagonal. */
+.seta svg { display: inline-block; vertical-align: -.1em; }
+.secao-link { color: inherit; text-decoration: none; }
+.secao-link:is(:hover, :focus-visible) { text-decoration-line: underline; text-decoration-color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.secao-link .seta { display: inline-block; margin-inline-start: .18em; color: var(--link); transform: translateY(-.28em); }
+.secao-link .seta svg { width: .6em; height: .6em; vertical-align: baseline; }
+.secao-link:is(:hover, :focus-visible) .seta { transform: translate(.07em, -.35em); }
+@media (prefers-reduced-motion: no-preference) { .secao-link .seta { transition: transform .2s ease-out; } }

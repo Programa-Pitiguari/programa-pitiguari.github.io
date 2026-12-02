@@ -1,0 +1,350 @@
+.transition-grid { grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); column-gap: clamp(1.25rem, 3vw, 3rem); }
+.transition-grid .transition-plant { align-self: stretch; position: relative; margin: 0; }
+.planta-inteira { position: absolute; inset: 1.2rem -.85rem .6rem max(calc(8px - var(--gutter)), -4.5rem); }
+.botanica-video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.planta-inteira video { object-position: center; }
+.planta-mobile { display: none; }
+.orleanesia .transition-grid {
+  width: min(calc(100% - 2 * var(--gutter)), 86rem);
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "plant intro" "plant about";   /* o crédito da orquídea está em creditos.html */
+  min-height: clamp(52rem, 108vw, 101rem);
+}
+.orleanesia .transition-plant { top: auto; }
+.orleanesia .planta-inteira {
+  inset-block: .6rem;
+  inset-inline-end: -.95rem;
+}
+/* A planta ocupa a altura toda da coluna: a caixa tem a proporção do vídeo (1134 × 2752) e fica presa pela direita,
+   junto ao texto; se for mais larga que a coluna, cresce para a esquerda e é cortada na borda da tela. */
+@media (min-width: 42.01rem) {
+  /* A coluna (figure) tem contenção de tamanho: mede só o que o texto ao lado pede (a planta não a empurra) e dá cqw e cqh à
+     caixa, alinhada pela direita; o excesso vai para a esquerda (row-reverse). */
+  .orleanesia .transition-plant { container-type: size; display: flex; flex-direction: row-reverse; align-items: flex-start; }
+  .orleanesia .planta-inteira {
+    position: sticky; top: calc(var(--altura-menu) + .6rem); inset-inline: auto; flex: none;
+    /* a altura da coluna, mas no máximo a que dá 1,6 vez a largura dela (menos de 40% cortado); nesse caso, a planta
+       acompanha a leitura, presa abaixo do menu, até o fim da seção */
+    height: min(calc(100cqh - 1.2rem), calc(100cqw * 1.6 * 2752 / 1134));
+    aspect-ratio: 1134 / 2752; margin-block: .6rem; margin-inline-end: -.95rem;
+  }
+  .orleanesia .opening-stage { overflow-x: clip; }
+}
+.opening-about {
+  grid-area: about;
+  align-self: center;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, .72fr);
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+/* A ilustração encomendada fica ao lado da abertura. Só aparece quando cabe ao lado do título (a partir de 85rem,
+   com o título em duas linhas); abaixo disso fica só a planta, e no celular nem ela. */
+.opening-heading .plate { width: min(100%, 17rem); margin: 0; }
+@media (max-width: 85rem) { .orleanesia .opening-heading .plate { display: none; } }
+@media (min-width: 85.01rem) {
+  .orleanesia .opening-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 17rem); column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+}
+@media (min-width: 42.01rem) {
+  .orleanesia .opening-about { grid-template-columns: minmax(0, 1fr); }
+  .orleanesia .opening-about .pessoas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
+}
+.project-world { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); }
+.project-world .landscape-plate { margin: 0; }
+/* O vídeo do Constelário ocupa a figura inteira. */
+.project-world .landscape-plate video { display: block; width: 100%; height: auto; }
+.experiment-plate {
+  margin-block-start: clamp(2rem, 5vw, 4rem);
+  padding-block-start: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+.experiment-plate h3 { margin-block-start: .55rem; }
+.contact-links { margin-block-start: 1rem; }
+@media (min-width: 62rem) {
+  .orleanesia .transition-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); }
+}
+@media (max-width: 42rem) {
+  .transition-grid { grid-template-columns: minmax(0, 1fr); }
+  .planta-inteira { display: none; }
+  .planta-mobile { display: block; width: min(66%, 15rem); aspect-ratio: 3 / 5; margin-inline: auto; }
+  .segundo-trecho { margin-block: 1rem; }
+  .orleanesia .transition-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "intro" "plant" "about";
+    min-height: 0;
+  }
+  .orleanesia .planta-inteira {
+    display: block;
+    position: relative;   /* o canvas do binário (binario/) se posiciona sobre o vídeo */
+    width: min(100%, 23rem);
+    margin: 0 auto;
+  }
+  .orleanesia .planta-inteira video { height: auto; }
+  .orleanesia .transition-plant { display: none; }   /* no celular, sem a planta */
+  .opening-about, .project-world { grid-template-columns: minmax(0, 1fr); }
+  .opening-heading .plate { margin-block-start: var(--space-4); }
+}
+
+/* Galhos-divisória: trechos de caule e ramos de orquídeas de Barbosa Rodrigues no lugar dos fios finos dentro de
+   cada seção. São ornamento: o espaço e a hierarquia do texto continuam separando os blocos. */
+.orleanesia :is(.opening-about, .experiment-plate, .project-sequence > article:not(:last-child)) { position: relative; border-block: 0; }
+/* Cada galho é um ::before com uma peça que se repete na horizontal, na altura do galho e na largura toda da
+   coluna; a imagem não estica, e as pontas esmaecem pela máscara. Com o binário, um span.galho-binario no mesmo lugar
+   leva o canvas, que desenha a mesma repetição, e o ::before some (.galho-ativo). */
+.orleanesia :is(.opening-about, .experiment-plate, .project-sequence > article:not(:last-child))::before,
+.orleanesia :is(.opening-about, .experiment-plate, .project-sequence > article:not(:last-child)) > .galho-binario {
+  position: absolute; inset-inline-start: 0; width: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+.orleanesia :is(.opening-about, .experiment-plate, .project-sequence > article:not(:last-child))::before {
+  content: ""; background-position: left center; background-size: auto 100%; background-repeat: repeat-x;
+}
+.orleanesia .project-sequence > article:not(:last-child)::before,
+.orleanesia .project-sequence > article:not(:last-child) > .galho-binario { bottom: 0; transform: translateY(50%); height: clamp(1.6rem, 1rem + 1.2vw, 2.3rem); }
+.orleanesia .project-sequence > article:not(:last-child)::before { background-image: url("web/galho-peca.webp"); }
+/* As bainhas de 60019 encadeadas num caule longo, centrado sobre a linha. */
+.orleanesia .opening-about { padding-block-start: clamp(3.25rem, 7.5vw, 6.5rem); }
+.orleanesia .opening-about::before,
+.orleanesia .opening-about > .galho-binario { top: 0; transform: translateY(-50%); height: clamp(.95rem, .5rem + 1.5vw, 1.85rem); }
+.orleanesia .opening-about::before { background-image: url("web/galho-sobre-peca.webp"); }
+/* A base do caule de 59998 encadeada: entrenós claros entre anéis escuros, centrada sobre a linha. */
+.orleanesia .experiment-plate { padding-block-start: clamp(3.25rem, 7.5vw, 6.5rem); }
+.orleanesia .experiment-plate::before,
+.orleanesia .experiment-plate > .galho-binario { top: 0; transform: translateY(-50%); height: clamp(.95rem, .5rem + 1.5vw, 1.85rem); }
+.orleanesia .experiment-plate::before { background-image: url("web/galho-experimentos-peca.webp"); }
+.orleanesia .project-index { border-bottom: 0; }
+.galho-ativo::before { visibility: hidden; }
+.galho-binario > canvas { position: absolute; left: 0; top: 0; display: block; }
+@media (max-width: 42rem) {
+  .orleanesia .opening-about { margin-block-start: 3.5rem; }
+}
+
+/* Aquário: os peixes da prancha XV, recortados e animados no Blender, nadam por trás da seção Experimentos em linha
+   reta e velocidade constante, e esperam fora da seção antes de voltar. O halo cor da noite no texto só aparece onde
+   um peixe passa por trás de uma letra, para o texto não perder contraste. --largura é o tamanho na prancha, em px. */
+.orleanesia .experiment-region {
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  text-shadow: 0 0 .1em var(--night), 0 0 .25em var(--night), 0 0 .5em var(--night);
+}
+.aquario {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; container-type: size;
+  --escala: clamp(.015rem, .028vw, .02625rem);   /* .24 a .42 px com a raiz de 16 px; cresce com ela nas telas largas */ opacity: var(--opacidade-peixes, .5);
+}
+.peixe {
+  position: absolute; left: 0; top: var(--altura); width: calc(var(--largura) * var(--escala));
+  animation: nadar var(--travessia) linear var(--atraso) infinite; will-change: transform;
+}
+.peixe--esquerda { animation-direction: reverse; }
+.peixe video { display: block; width: 100%; height: auto; }
+@keyframes nadar {
+  0% { transform: translateX(-100%); }
+  70%, 100% { transform: translateX(100cqw); }
+}
+html[data-motion="paused"] .peixe { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="running"]) .peixe { animation-play-state: paused; } }
+@media (max-width: 42rem) { .peixe--extra { display: none; } }
+
+/* Taça-aquário: a gravura "Diving spider and nests" de Hibberd (1856), esvaziada e em traço claro, centrada sobre a
+   figura do Pathfinding, com o alto no começo do conteúdo da seção. A figura fica no fim da segunda coluna do .split
+   (.8fr e 1.25fr, com o mesmo vão) e tem a largura min(34rem, coluna). A taça fica na camada do aquário, acima dos
+   peixes e abaixo do texto. Abaixo de 68rem ela não cabe com folga do texto e sai, sem baixar (loading="lazy" com
+   display: none). */
+.orleanesia .experiment-region .split:not(.experiment-plate) figure { width: min(34rem, 100%); }
+.orleanesia .experiment-region .split:not(.experiment-plate) figure img { width: 100%; height: auto; }
+.orleanesia .experiment-region {
+  --taca-h: 27rem; --taca-w: calc(var(--taca-h) * 960 / 1252);
+  --taca-top: clamp(2.5rem, 6.8vw, 6rem);   /* o padding-block da seção (home.css) */
+  --vao-split: clamp(1.5rem, 5vw, 5rem);    /* o gap do .split (style.css) */
+}
+.orleanesia .experiment-region .taca {
+  --wrap-w: min(100% - var(--gutter) * 2, var(--page));   /* 100% = a largura da seção */
+  position: absolute; z-index: -1; top: var(--taca-top);
+  left: calc((100% + var(--wrap-w)) / 2 - min(34rem, (var(--wrap-w) - var(--vao-split)) * 1.25 / 2.05) / 2 - var(--taca-w) / 2);
+  width: var(--taca-w); height: var(--taca-h); border: 0; opacity: .72; pointer-events: none;
+}
+@media (max-width: 68rem) { .orleanesia .experiment-region .taca { display: none; } }
+
+/* O mesmo centro, nas unidades do aquário (cqw: o aquário ocupa a seção), para a lente e para os peixes. */
+.orleanesia .aquario {
+  --wrap-c: min(100cqw - var(--gutter) * 2, var(--page));
+  --taca-x: calc((100cqw + var(--wrap-c)) / 2 - min(34rem, (var(--wrap-c) - var(--vao-split)) * 1.25 / 2.05) / 2);
+}
+
+/* Os peixes da taça: três peixes pequenos nadam na altura do bojo e, a menos de --meio-bojo do centro da taça, a um
+   terço da velocidade; o tempo a mais sai da espera fora da seção. Só quando a taça aparece. */
+@media (min-width: 68.01rem) {
+  .orleanesia .peixe--taca { --meio-bojo: 7.5rem; animation-name: nadar-pela-taca; }
+}
+@keyframes nadar-pela-taca {
+  0% { transform: translateX(-100%); }
+  44.2% { transform: translateX(calc(var(--taca-x) - var(--meio-bojo) - 50%)); }
+  74.9% { transform: translateX(calc(var(--taca-x) + var(--meio-bojo) - 50%)); }
+  90.4%, 100% { transform: translateX(100cqw); }
+}
+
+/* A lente: através do vidro, os peixes aparecem ampliados e abaulados, e no contorno do bojo a imagem quebra. Os
+   peixes ficam num .cardume com um furo no formato do bojo; a .lente, no lugar da taça e com o mesmo recorte, traz uma
+   cópia de cada peixe numa .lente-agua ampliada a partir do meio do bojo, e o filtro #lente-esferica abaula o meio.
+   No WebKit (o único que aceita font: -apple-system-body), filtros SVG sobre vídeo falham ou pesam: lá fica só a
+   ampliação. */
+.orleanesia .cardume { position: absolute; inset: 0; }
+.orleanesia .lente { display: none; }
+@media (min-width: 68.01rem) {
+  .orleanesia .cardume {
+    mask-image: linear-gradient(#000 0 0), url("../aquario/moldura/bojo.svg");
+    mask-size: 100% 100%, var(--taca-w) var(--taca-h);
+    mask-position: 0 0, calc(var(--taca-x) - var(--taca-w) / 2) var(--taca-top);
+    mask-repeat: no-repeat; mask-composite: exclude;
+  }
+  .orleanesia .lente {
+    display: block; position: absolute; overflow: hidden;
+    left: calc(var(--taca-x) - var(--taca-w) / 2); top: var(--taca-top); width: var(--taca-w); height: var(--taca-h);
+    clip-path: polygon(7.4% 17.6%, 6.5% 20.2%, 5.5% 22.8%, 4.4% 25.4%, 3.4% 27.9%, 2.4% 30.5%, 1.5% 33.1%, 1.0% 35.7%, 0.6% 38.3%, 1.1% 40.9%, 1.6% 43.5%, 2.5% 46.0%, 3.9% 48.6%, 5.8% 51.2%, 8.2% 53.8%, 11.4% 56.4%, 15.4% 59.0%, 20.6% 61.6%, 27.9% 64.1%, 41.6% 66.7%, 47.8% 67.1%, 52.0% 67.1%, 58.2% 66.7%, 72.0% 64.1%, 79.3% 61.6%, 84.5% 59.0%, 88.5% 56.4%, 91.6% 53.8%, 94.1% 51.2%, 96.0% 48.6%, 97.3% 46.0%, 98.2% 43.5%, 98.7% 40.9%, 99.3% 38.3%, 98.9% 35.7%, 98.1% 33.1%, 97.1% 30.5%, 95.9% 27.9%, 94.8% 25.4%, 93.9% 22.8%, 93.2% 20.2%, 7.5% 17.6%);
+    filter: url(#lente-esferica);
+  }
+  .orleanesia .lente-agua {
+    position: absolute; left: calc(var(--taca-w) / 2 - var(--taca-x)); top: calc(-1 * var(--taca-top));
+    width: 100cqw; height: 100cqh; container-type: size;
+    transform-origin: var(--taca-x) calc(var(--taca-top) + var(--taca-h) * .45); transform: scale(1.1, 1.04);
+  }
+}
+@supports (font: -apple-system-body) {
+  @media (min-width: 68.01rem) {
+    .orleanesia .lente { filter: none; }
+    .orleanesia .lente-agua { transform: scale(1.22, 1.08); }
+  }
+}
+.filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Papagaios: os dois periquitos da prancha 719362, recortados sem o galho e animados no Blender, empoleirados nos
+   títulos. O poleiro é um ponto sem largura dentro do título, na linha de base: no começo de "Cadernos" (o macho) ou
+   colado ao fim de "Projetos" (a fêmea, espelhada e debruçada além da palavra). --apoio-x/-y dizem onde fica, no
+   vídeo, o alto do galho sob o pé; --alvo-x/-y, onde esse ponto pousa em relação ao poleiro. Tudo em em do título. */
+/* Títulos da homepage. "Sobre" e os destaques usam o título de página. Os quatro títulos de seção têm tamanho,
+   entrelinha e espaçamento próprios, porque os periquitos e o anel da cobra são medidos neles: mudar qualquer um dos
+   três exige recalibrar os bichos. */
+.orleanesia #about-title, .orleanesia main article h3 { font-size: var(--type-page-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
+#projects-title, #experiments-title, #texts-title, #atlas-title, #contact-title { font-size: var(--type-home-section); line-height: 1.05; letter-spacing: -.035em; }
+
+.poleiro { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.poleiro :is(video, canvas) {
+  position: absolute; left: var(--alvo-x); top: calc(-1 * var(--alvo-y));
+  width: calc(var(--altura) * var(--proporcao)); height: auto; max-width: none;
+  transform: translate(calc(-1 * var(--apoio-x)), calc(-1 * var(--apoio-y))); pointer-events: none;
+}
+.poleiro--inicio { --alvo-x: .42em; --alvo-y: .645em; --altura: 3.1em; }   /* o macho no topo do C de "Cadernos" */
+.poleiro--fim { --alvo-x: -.35em; --alvo-y: .4em; --altura: 3.2em; }   /* pés na última letra, cabeça além da palavra */
+/* A fêmea fica atrás das letras: a cauda passa por trás da palavra como, na prancha, passa por trás do galho,
+   e o título continua inteiro. O título isola a camada para ela não sumir atrás do fundo da seção. */
+.orleanesia #projects-title { isolation: isolate; }
+.poleiro--fim :is(video, canvas) { z-index: -1; }
+.orleanesia #textos { overflow-x: hidden; overflow-x: clip; }
+.orleanesia #textos .section-head { padding-block-start: 2.4rem; }
+.orleanesia #textos .split { grid-template-columns: minmax(0, 1fr); }   /* a carta sem a prancha, numa coluna */
+/* Cadernos: a apresentação à esquerda e o destaque (a Carta I) à direita, separado por um filete; no celular e no
+   tablet, um abaixo do outro. */
+.cadernos-abertura > .split { width: auto; margin: 0; }
+@media (min-width: 62rem) {
+  .cadernos-abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .orleanesia .cadernos-abertura > .section-head { margin-block-end: 0; }
+  .cadernos-abertura > .split { padding-block: var(--space-3); padding-inline-start: clamp(1.5rem, 3vw, 2.75rem); border-inline-start: 1px solid var(--rule); }
+}
+/* A fêmea passa ~0,9em do fim de "Projetos" e as asas sobem ~2,5em acima da linha de base: o título
+   reserva esse espaço, e o menu dos projetos passa para a linha de baixo antes de encostar na cabeça. Quando
+   passa, desce um pouco para ficar abaixo da cauda. */
+.orleanesia .project-index { padding-block-start: 2.4rem; }
+.orleanesia #projects-title { padding-inline-end: 1em; }
+@media (max-width: 49rem) { .orleanesia .project-index nav { margin-block-start: 1rem; } }
+/* No celular a margem é estreita: o macho fica mais à direita no topo do C, e o corpo e a cauda cabem. */
+@media (max-width: 42rem) { .poleiro--inicio { --alvo-x: .55em; --alvo-y: .628em; } }
+
+/* As apresentações de Experimentos e Cadernos, no cabeçalho da seção, com a medida dos textos dos destaques; e as
+   iniciativas em Sobre, com um respiro antes de cada uma. */
+.orleanesia .section-head p:not(.eyebrow) { max-width: 58ch; }
+/* As três iniciativas do Sobre, recolhíveis: <details name="iniciativas">, uma aberta por vez. Filetes como os das
+   listas; o indicador é desenhado em CSS, na cor dos links. */
+.iniciativa:first-of-type { margin-block-start: var(--space-3); }
+.iniciativa { border-top: 1px solid var(--rule); }
+.iniciativa:last-of-type { border-bottom: 1px solid var(--rule); }
+.iniciativa summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; cursor: pointer; list-style: none; }
+.iniciativa summary::-webkit-details-marker { display: none; }
+.iniciativa summary h3 { margin: 0; }
+.iniciativa summary::after { content: ""; flex: none; width: .5em; height: .5em; margin-inline-end: .3em; border-right: 1.5px solid var(--link); border-bottom: 1.5px solid var(--link); transform: translateY(-.18em) rotate(45deg); }
+.iniciativa[open] summary::after { transform: translateY(.12em) rotate(-135deg); }
+.iniciativa summary:is(:hover, :focus-visible) h3 { text-decoration: underline 1px var(--link); text-underline-offset: .15em; }
+.iniciativa > p:last-child { margin-block-end: var(--space-2); }
+@media (prefers-reduced-motion: no-preference) { .iniciativa summary::after { transition: transform .2s ease-out; } }
+
+/* Atlas: a gravura na coluna estreita do .split, à esquerda; no celular, acima do texto. "Em breve" usa o rótulo do
+   site (.eyebrow), que o .split não espaça. */
+.atlas-gravura img { width: 100%; }
+.atlas-split .eyebrow { margin-top: var(--space-2); }
+
+/* Cobra: a "Brésilienne" da prancha 2001414, recortada e animada no Blender, deitada ao longo da palavra. O anel do
+   meio do corpo é o último "o" de "Contato": a letra fica no texto, transparente, e o anel no lugar dela (o "o" da
+   Cormorant tem .422em de tinta, com o centro .202em antes do fim da letra e .195em acima da linha de base). O corpo
+   passa por trás do último "t" e por cima do "a": no título isolado, a cobra fica numa camada entre o "a" (texto
+   comum) e "Cont" e "t" (spans posicionados). Deitado, o anel tem ~.32em de largura, e o "o" recua .05em para o anel
+   ficar à mesma distância do "t" que a letra. */
+.orleanesia #contact-title { isolation: isolate; }
+.frente-cobra { position: relative; z-index: 1; }
+.letra-cobra { color: transparent; margin-inline-start: -.05em; }
+.toca { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; --tamanho-o: .52em; }
+.toca :is(video, canvas) {
+  position: absolute; z-index: 0; left: -.202em; top: -.195em;
+  height: calc(var(--tamanho-o) / var(--anel-altura)); width: auto; max-width: none;
+  transform: translate(calc(-1 * var(--anel-x)), calc(-1 * var(--anel-y))); pointer-events: none;
+}
+
+/* Moldura: toda figura do site, fora a orquídea, é uma folha do papel das pranchas. O papel é um shader SVG de ruído
+   procedural; a imagem fica impressa na folha, com o filete da gravura e a marca da chapa em volta, e a legenda
+   embaixo, na margem. Cada figura começa o papel num ponto diferente do ladrilho, para as manchas não se repetirem. */
+.orleanesia main figure:not(.specimen) {
+  --margem: clamp(.7rem, 1.7vw, 1.15rem);
+  --chapa: calc(var(--margem) * .42);
+  position: relative;
+  padding: var(--margem) var(--margem) calc(var(--margem) * .85);
+  background: #ecceae url("../moldura/papel.svg") var(--papel-x, 0) var(--papel-y, 0) / 640px 640px;
+  color: var(--ink); text-shadow: none;
+  box-shadow:
+    inset 0 0 0 1px rgb(140 92 52 / .22),
+    inset 0 0 1.4rem rgb(170 108 55 / .2),
+    inset 0 0 .3rem rgb(150 95 50 / .18),
+    0 1px 2px rgb(25 18 10 / .22), 0 .7rem 1.3rem -.7rem rgb(20 14 8 / .4);
+}
+.orleanesia main figure:not(.specimen) :is(img, svg, video) {
+  display: block; border: 0;
+  outline: 1px solid rgb(112 72 40 / .34); outline-offset: var(--chapa);
+  box-shadow: 0 0 0 1px rgb(70 44 24 / .4), 1px 1px 0 calc(var(--chapa) + 1px) rgb(255 247 230 / .22);
+}
+.orleanesia main figure:not(.specimen) figcaption {
+  padding-block-start: calc(var(--chapa) + .55rem);
+  font: italic var(--type-body)/1.3 var(--serif); color: rgb(18 40 31 / .86); text-align: center; text-wrap: balance;
+}
+.orleanesia main figure:not(.specimen) figcaption a { color: var(--paper-link); }
+/* Na folha, o diagrama dos objetos é tinta, como os outros. */
+.orleanesia .object-plate { color: var(--ink); }
+.orleanesia .object-plate svg text { fill: var(--ink); }
+.orleanesia .object-plate svg text:nth-child(3) { fill: var(--paper); }
+.orleanesia .opening-heading .plate { --papel-x: -140px; --papel-y: -520px; }
+.orleanesia .landscape-plate { --papel-x: -410px; --papel-y: -90px; }
+.orleanesia .commutation-plate { --papel-x: -300px; --papel-y: -380px; }
+.orleanesia .clever-plate { --papel-x: -560px; --papel-y: -250px; }
+.orleanesia .object-plate { --papel-x: -90px; --papel-y: -260px; }
+.orleanesia .writing-plate { --papel-x: -450px; --papel-y: -30px; }
+.orleanesia .landscape-records figure:nth-child(2) { --papel-x: -250px; --papel-y: -470px; }
+.orleanesia .formalization { --papel-x: -520px; --papel-y: -560px; }
+.orleanesia .experiment-region .split:not(.experiment-plate) figure { --papel-x: -220px; --papel-y: -610px; }
+.orleanesia .experiment-plate figure { --papel-x: -60px; --papel-y: -340px; }
+.orleanesia .plate--small { --papel-x: -380px; --papel-y: -430px; }
+
+/* Binário: algumas partes dos bichos e da planta viram dígitos 0 e 1 com a cor do que está por trás. O binario.js
+   põe um canvas WebGL logo depois do vídeo, do mesmo tamanho, e esconde o vídeo, que continua tocando. No poleiro e
+   na toca, o canvas usa as regras do vídeo; na planta e no peixe, cobre o vídeo a partir do canto. Sem WebGL, nada
+   disso acontece. */
+.binario-tela { display: block; pointer-events: none; }
+.planta-inteira > .binario-tela, .peixe > .binario-tela { position: absolute; left: 0; top: 0; }
+video.binario-oculto { visibility: hidden; }

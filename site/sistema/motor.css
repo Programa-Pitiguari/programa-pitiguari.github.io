@@ -1,0 +1,32 @@
+.motor {
+  --bg: var(--night);
+  --panel: #263e2c;
+  --border: #8c9b77;
+  --text: var(--paper);
+  --text-dim: var(--paper);
+  --accent: var(--signal);
+  --wall: #8d8b7a;
+  --visited: var(--leaf);
+  --visited-light: var(--paper);
+  --start: var(--paper);
+  --end: var(--warm);
+  --path: var(--accent);
+  --path-corner: #abc9ac;
+  --cell-size: clamp(11px, 1.8vw, 21px);
+}
+
+.motor .controlbar { border-radius: 0; max-width: none; }
+.motor main { display: block; padding: 1rem; }
+.motor #grid-container { width: max-content; margin-inline: auto; }
+.motor #benchmark-view { overflow: auto; }
+.motor select, .motor button, .motor input[type="number"] { min-height: 2.5rem; }
+/* IBM Plex Mono é entregue só em 400. O 700 do botão primário da demo geraria negrito sintético;
+   o destaque fica no fundo âmbar. */
+.motor button.primary { font-weight: 400; }
+.motor input[type="number"] { width: 5rem; padding: .4rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.motor input[type="range"] { accent-color: var(--signal); }
+.motor :is(select, input, button, main, section):focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.motor :is(main, section):focus-visible { outline-offset: -4px; }
+.motor .cell.start { border-radius: 50%; }
+.motor .cell.end { background-image: linear-gradient(45deg, transparent 44%, var(--night) 45% 55%, transparent 56%); }
+.motor .cell.wall { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--night) 3px 4px); }

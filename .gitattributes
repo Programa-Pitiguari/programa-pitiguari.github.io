@@ -14,3 +14,6 @@
 *.png binary
 *.jpg binary
 *.ico binary
+
+# site/ is the validated static export (Pitiguari lab, react/dist): store it byte for byte, without line-ending normalization.
+site/** -text
