@@ -233,6 +233,7 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
    três exige recalibrar os bichos. */
 .orleanesia #about-title, .orleanesia #missao-title, .orleanesia main article h3 { font-size: var(--type-page-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
 .orleanesia #missao-title { margin-block-start: var(--space-3); }   /* Nossa missão: um bloco ao lado de Sobre, do mesmo peso (04/12) */
+.sem-quebra { white-space: nowrap; }   /* uma palavra com hífen que não se parte no fim da linha ("pós-AGI", 04/12) */
 #projects-title, #experiments-title, #texts-title, #atlas-title, #contact-title { font-size: var(--type-home-section); line-height: 1.05; letter-spacing: -.035em; }
 
 .poleiro { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
