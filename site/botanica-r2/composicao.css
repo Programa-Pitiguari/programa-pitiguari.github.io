@@ -231,7 +231,8 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 /* Títulos da homepage. "Sobre" e os destaques usam o título de página. Os quatro títulos de seção têm tamanho,
    entrelinha e espaçamento próprios, porque os periquitos e o anel da cobra são medidos neles: mudar qualquer um dos
    três exige recalibrar os bichos. */
-.orleanesia #about-title, .orleanesia main article h3 { font-size: var(--type-page-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
+.orleanesia #about-title, .orleanesia #missao-title, .orleanesia main article h3 { font-size: var(--type-page-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
+.orleanesia #missao-title { margin-block-start: var(--space-3); }   /* Nossa missão: um bloco ao lado de Sobre, do mesmo peso (04/12) */
 #projects-title, #experiments-title, #texts-title, #atlas-title, #contact-title { font-size: var(--type-home-section); line-height: 1.05; letter-spacing: -.035em; }
 
 .poleiro { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
