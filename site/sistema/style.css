@@ -95,6 +95,9 @@ figcaption { padding-top: .65rem; }
 .demo summary { width: fit-content; color: var(--link); font-weight: 600; padding: .75rem 0; }
 .demo iframe { display: block; width: 100%; height: clamp(34rem, 78vh, 52rem); border: 1px solid var(--rule); margin-top: .75rem; background: var(--night); }
 .diagram svg { display: block; width: 100%; height: auto; color: var(--canopy); }
+/* A figura do CLEVER: o diagrama desenhado no próprio CLEVER, sem moldura, em traço fino e na tinta do texto. */
+.diagrama-clever img { display: block; width: min(100%, 24rem); height: auto; margin-inline: auto; }
+.diagrama-clever figcaption { max-width: 24rem; margin: .9rem auto 0; font-size: var(--type-small); }
 .dossier-back { margin-top: var(--space-4); }
 
 /* Créditos: ficha de cada obra (rótulo e valor), em duas colunas; no celular, uma. */

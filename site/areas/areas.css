@@ -43,6 +43,9 @@
 /* Área: material publicado, links, relacionados e a volta para a coleção, numa coluna. */
 .dossier-materials { max-width: 46rem; }
 .dossier-materials h2 { margin-block-end: var(--space-2); }
+/* A gravação opcional da área (areas.json, video), no topo da coluna; a legenda segue o figcaption do site. */
+.dossier-video { margin: 0 0 var(--space-4); }
+.dossier-video video { display: block; width: 100%; height: auto; }
 .dossier-materials h2.dossier-related { margin-block-start: var(--space-4); }
 .material-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .material-list li { padding-block: .95rem; border-bottom: 1px solid var(--rule); }

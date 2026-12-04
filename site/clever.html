@@ -113,19 +113,13 @@
 <section class="section paper">
   <div class="wrap split">
     <article class="prose">
-      <p>Uma pessoa desenha o diagrama, informa as igualdades que servem de hipótese e escolhe os caminhos que pretende comparar. O protótipo usa reescrita e busca bidirecional para reunir etapas que liguem uma expressão à outra.</p>
-      <h2>Busca e verificação</h2>
-      <p>Encontrada uma sequência candidata, o protótipo envia um certificado ao Coq. O escopo atual é um fragmento de igualdades entre caminhos. Uma busca sem prova termina com resultado inconclusivo.</p>
+      <p>O CLEVER é um protótipo de editor de diagramas comutativos derivado do quiver, com busca de provas e verificação em Coq.</p>
+      <p>No painel de verificação, selecionam-se dois caminhos e as igualdades que serão usadas como hipóteses. A busca parte dos dois caminhos e usa essas igualdades para reescrever trechos de cada um. Quando encontra uma sequência que liga os caminhos, o CLEVER gera um arquivo de prova e o compila localmente no Coq.</p>
       <p class="dossier-back"><a class="text-link" href="projetos.html"><span class="seta" aria-hidden="true"><svg viewBox="0 0 10 10" width="1em" height="1em" focusable="false"><path d="M8.2 5H1.8M4.6 2.2 1.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Projetos</a></p>
     </article>
-    <figure class="note-panel diagram">
-      <svg viewBox="0 0 280 146" role="img" aria-labelledby="comm-title">
-        <title id="comm-title">De A a C há um caminho direto h e um caminho composto por f e g passando por B</title>
-        <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
-        <g stroke="currentColor" stroke-width="2.5" fill="none" marker-end="url(#arrow)"><path d="M45 105L122 42"/><path d="M157 42L235 105"/><path d="M50 115H230"/></g>
-        <g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="33" y="121">A</text><text x="140" y="34">B</text><text x="249" y="121">C</text><text x="80" y="62">f</text><text x="203" y="62">g</text><text x="140" y="136">h</text></g>
-      </svg>
-      <figcaption>Um triângulo comuta quando h = g ∘ f.</figcaption>
+    <figure class="diagram diagrama-clever">
+      <img src="assets/v5/clever-quadrados.webp" width="960" height="663" loading="lazy" alt="Diagrama desenhado no CLEVER: dois quadrados colados. Em cima, A, B e C, ligados por f e g; embaixo, A′, B′ e C′, ligados por f′ e g′; na vertical, u, v e w descem de A, B e C para A′, B′ e C′">
+      <figcaption>Desenhado no CLEVER. Se os dois quadrados comutam, o retângulo externo também comuta: w ∘ g ∘ f = g′ ∘ f′ ∘ u.</figcaption>
     </figure>
   </div>
 </section>
