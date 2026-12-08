@@ -4,7 +4,7 @@
 // Os alvos são blocos de texto e figuras, nunca a seção nem os artigos: os galhos, os peixes e a taça se posicionam por
 // eles, e um deslocamento mudaria a referência.
 const ALVOS = [
-  "#sobre > div > *", ".project-index > h2", ".project-sequence > article > *", ".section-head > :not(.taca)",
+  "#sobre > div > *", ".project-index > *", ".project-sequence > article > *", ".section-head > :not(.taca)",
   "main article.split > *", ".atlas-split > *", ".item-others", "#contato .wrap > *",
 ].join(",");
 const raiz = document.documentElement;

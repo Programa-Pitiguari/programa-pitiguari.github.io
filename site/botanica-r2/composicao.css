@@ -264,6 +264,13 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
    passa, desce um pouco para ficar abaixo da cauda. */
 .orleanesia .project-index { padding-block-start: 2.4rem; }
 .orleanesia #projects-title { padding-inline-end: 1em; }
+/* A apresentação de Projetos (08/12): ao lado do papagaio, sobre a imagem do Constelário (as colunas do
+   .project-world e o gap do .split); em telas estreitas, abaixo do título. */
+.orleanesia .project-index > p { margin-block-start: .85rem; max-width: 58ch; }
+@media (min-width: 42.01rem) {
+  .orleanesia .project-index { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
+  .orleanesia .project-index > p { margin-block-start: 0; }
+}
 @media (max-width: 49rem) { .orleanesia .project-index nav { margin-block-start: 1rem; } }
 /* No celular a margem é estreita: o macho fica mais à direita no topo do C, e o corpo e a cauda cabem. */
 @media (max-width: 42rem) { .poleiro--inicio { --alvo-x: .55em; --alvo-y: .628em; } }
