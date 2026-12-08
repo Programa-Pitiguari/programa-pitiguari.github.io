@@ -1,0 +1,9 @@
+/* O formulário de contato.html: duas colunas (nome e e-mail), e o resto na largura toda; no celular, uma coluna. */
+.formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 46rem; }
+.campo { max-width: none; }   /* sem a medida de leitura dos parágrafos */
+.campo--inteiro { grid-column: 1 / -1; }
+.campo label { display: block; margin-block-end: var(--space-1); font: var(--type-small)/var(--lh-small) var(--mono); color: var(--link); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.campo :is(input, textarea) { display: block; width: 100%; padding: .65rem .8rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper-raised); color: var(--ink); font: inherit; }
+.campo textarea { resize: vertical; }
+.formulario .action { cursor: pointer; }
+@media (max-width: 42rem) { .formulario { grid-template-columns: minmax(0, 1fr); } }

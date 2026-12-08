@@ -2,6 +2,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 6rem; }
+/* Os links para uma seção deslizam até ela, salvo com movimento reduzido ou com as animações pausadas. */
+@media (prefers-reduced-motion: no-preference) { html:not([data-motion="paused"]) { scroll-behavior: smooth; } }
 :root { --altura-menu: 4.4rem; }   /* altura do menu fixo: a folga do que fica preso abaixo dele */
 body { margin: 0; color: var(--ink); background: var(--paper); font: var(--type-body)/var(--lh-body) var(--sans); }
 /* Páginas curtas: a página ocupa pelo menos a altura da tela e o main cresce, então o rodapé fica no pé da tela, no

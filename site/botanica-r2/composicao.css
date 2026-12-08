@@ -355,3 +355,9 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 .binario-tela { display: block; pointer-events: none; }
 .planta-inteira > .binario-tela, .peixe > .binario-tela { position: absolute; left: 0; top: 0; }
 video.binario-oculto { visibility: hidden; }
+
+/* A entrada dos blocos ao rolar (sistema/revelar.js): aparecem e sobem um pouco, uma vez. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .revelar { opacity: 0; translate: 0 1.25rem; }
+  .revelar-agora { opacity: 1; translate: none; transition: opacity .6s ease-out, translate .6s ease-out; }
+}

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pitiguari.org/</loc></url>
+  <url><loc>https://pitiguari.org/pesquisas.html</loc></url>
+  <url><loc>https://pitiguari.org/empresas.html</loc></url>
+  <url><loc>https://pitiguari.org/contato.html</loc></url>
   <url><loc>https://pitiguari.org/projetos.html</loc></url>
   <url><loc>https://pitiguari.org/experimentos.html</loc></url>
   <url><loc>https://pitiguari.org/textos.html</loc></url>
