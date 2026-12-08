@@ -52,6 +52,8 @@
 }
 .project-world { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); }
 .project-world .landscape-plate { margin: 0; }
+/* Os destaques de Pesquisas (Constelário, CLEVER e Pathfinding): o texto começa no alto do quadro (08/12). */
+.orleanesia :is(.project-sequence > article, .experiment-region > .split) { align-items: start; }
 /* O vídeo do Constelário ocupa a figura inteira. */
 .project-world .landscape-plate video { display: block; width: 100%; height: auto; }
 .experiment-plate {
