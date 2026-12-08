@@ -9,7 +9,7 @@
   grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   grid-template-areas: "plant intro" "plant about";   /* o crédito da orquídea está em creditos.html */
-  min-height: clamp(52rem, 108vw, 101rem);
+  min-height: clamp(52rem, 92vw, 84rem);   /* a da planta inteira ao lado do texto, sem as iniciativas e os colaboradores (08/12) */
 }
 .orleanesia .transition-plant { top: auto; }
 .orleanesia .planta-inteira {
@@ -48,7 +48,6 @@
 }
 @media (min-width: 42.01rem) {
   .orleanesia .opening-about { grid-template-columns: minmax(0, 1fr); }
-  .orleanesia .opening-about .pessoas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
 }
 .project-world { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); }
 .project-world .landscape-plate { margin: 0; }
@@ -150,7 +149,7 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 @media (max-width: 42rem) { .peixe--extra { display: none; } }
 
 /* Taça-aquário: a gravura "Diving spider and nests" de Hibberd (1856), esvaziada e em traço claro, centrada sobre a
-   figura do Pathfinding, com o alto no começo do conteúdo da seção. A figura fica no fim da segunda coluna do .split
+   figura do Pathfinding, com o alto 2rem abaixo do começo da seção, acima do título (08/12). A figura fica no fim da segunda coluna do .split
    (.8fr e 1.25fr, com o mesmo vão) e tem a largura min(34rem, coluna). A taça fica na camada do aquário, acima dos
    peixes e abaixo do texto. Abaixo de 68rem ela não cabe com folga do texto e sai, sem baixar (loading="lazy" com
    display: none). */
@@ -158,7 +157,7 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 .orleanesia .experiment-region .split:not(.experiment-plate) figure :is(img, video) { display: block; width: 100%; height: auto; }
 .orleanesia .experiment-region {
   --taca-h: 27rem; --taca-w: calc(var(--taca-h) * 960 / 1252);
-  --taca-top: clamp(2.5rem, 6.8vw, 6rem);   /* o padding-block da seção (home.css) */
+  --taca-top: 2rem; --alto-secao: clamp(2.5rem, 6.8vw, 6rem);   /* o padding-block da seção (home.css) */
   --vao-split: clamp(1.5rem, 5vw, 5rem);    /* o gap do .split (style.css) */
 }
 .orleanesia .experiment-region .taca {
@@ -168,10 +167,10 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
   width: var(--taca-w); height: var(--taca-h); border: 0; opacity: .72; pointer-events: none;
 }
 @media (max-width: 68rem) { .orleanesia .experiment-region .taca { display: none; } }
-/* Com a taça, o cabeçalho da seção tem pelo menos a altura dela: a figura começa sempre .5rem abaixo do pé, qualquer
+/* Com a taça, o cabeçalho da seção vai pelo menos até o pé dela: a figura começa sempre .5rem abaixo do pé, qualquer
    que seja o tamanho do texto de apresentação (o margin-block-end do .section-head, style.css, entra na conta). */
 @media (min-width: 68.001rem) {
-  .orleanesia .experiment-region > .section-head { min-height: calc(var(--taca-h) + .5rem - clamp(1.5rem, 4vw, 3rem)); }
+  .orleanesia .experiment-region > .section-head { min-height: calc(var(--taca-top) + var(--taca-h) + .5rem - var(--alto-secao) - clamp(1.5rem, 4vw, 3rem)); }
 }
 
 /* O mesmo centro, nas unidades do aquário (cqw: o aquário ocupa a seção), para a lente e para os peixes. */
@@ -184,6 +183,9 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
    terço da velocidade; o tempo a mais sai da espera fora da seção. Só quando a taça aparece. */
 @media (min-width: 68.01rem) {
   .orleanesia .peixe--taca { --meio-bojo: 7.5rem; animation-name: nadar-pela-taca; }
+  /* Com a taça, quem passa por ela nada numa altura presa a ela, e não à seção; o quinto peixe cruza o bojo sem desacelerar. */
+  .orleanesia .peixe:nth-child(n+2):nth-child(-n+5) { top: calc(var(--taca-top) + var(--taca-h) * var(--no-bojo)); }
+  .peixe:nth-child(2) { --no-bojo: .18; } .peixe:nth-child(3) { --no-bojo: .27; } .peixe:nth-child(4) { --no-bojo: .345; } .peixe:nth-child(5) { --no-bojo: .45; }
 }
 @keyframes nadar-pela-taca {
   0% { transform: translateX(-100%); }
@@ -252,7 +254,7 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 .termo-nota::before { content: ""; position: absolute; inset: calc(-.5rem - 1px) 0 100%; }
 @media (hover: hover) { .termo:not(.termo--fechado):hover > .termo-nota { display: block; } }
 .termo:not(.termo--fechado):has(> :focus-visible) > .termo-nota { display: block; }
-#projects-title, #experiments-title, #texts-title, #atlas-title, #contact-title { font-size: var(--type-home-section); line-height: 1.05; letter-spacing: -.035em; }
+#projects-title, #experiments-title, #texts-title, #atlas-title, #contact-title, #frentes-title, #colaboradores-title { font-size: var(--type-home-section); line-height: 1.05; letter-spacing: -.035em; }
 
 .poleiro { position: relative; display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .poleiro :is(video, canvas) {
@@ -293,22 +295,51 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 /* No celular a margem é estreita: o macho fica mais à direita no topo do C, e o corpo e a cauda cabem. */
 @media (max-width: 42rem) { .poleiro--inicio { --alvo-x: .55em; --alvo-y: .628em; } }
 
-/* As apresentações de Experimentos e Cadernos, no cabeçalho da seção, com a medida dos textos dos destaques; e as
-   iniciativas em Sobre, com um respiro antes de cada uma. */
+/* As apresentações de Experimentos e Cadernos, no cabeçalho da seção, com a medida dos textos dos destaques. */
 .orleanesia .section-head p:not(.eyebrow) { max-width: 58ch; }
-/* As três iniciativas do Sobre, recolhíveis: <details name="iniciativas">, uma aberta por vez. Filetes como os das
-   listas; o indicador é desenhado em CSS, na cor dos links. */
-.iniciativa:first-of-type { margin-block-start: var(--space-3); }
-.iniciativa { border-top: 1px solid var(--rule); }
-.iniciativa:last-of-type { border-bottom: 1px solid var(--rule); }
-.iniciativa summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .75rem; cursor: pointer; list-style: none; }
-.iniciativa summary::-webkit-details-marker { display: none; }
-.iniciativa summary h3 { margin: 0; }
-.iniciativa summary::after { content: ""; flex: none; width: .5em; height: .5em; margin-inline-end: .3em; border-right: 1.5px solid var(--link); border-bottom: 1.5px solid var(--link); transform: translateY(-.18em) rotate(45deg); }
-.iniciativa[open] summary::after { transform: translateY(.12em) rotate(-135deg); }
-.iniciativa summary:is(:hover, :focus-visible) h3 { text-decoration: underline 1px var(--link); text-underline-offset: .15em; }
-.iniciativa > p:last-child { margin-block-end: var(--space-2); }
-@media (prefers-reduced-motion: no-preference) { .iniciativa summary::after { transition: transform .2s ease-out; } }
+/* Frentes de atuação (08/12): Pesquisas e Empresas lado a lado, sob um filete e com outro entre elas; no celular, uma
+   abaixo da outra. Em cada uma, a gravura e o texto; a gravura se move com o mouse ou o foco (sistema/frentes.js). */
+.frentes { display: grid; border-top: 1px solid var(--rule); }
+.frentes article { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: clamp(1rem, 2.2vw, 2rem); align-items: start; align-content: start; padding-block: var(--space-4); }
+.frentes article + article { border-top: 1px solid var(--rule); }
+.frentes p { margin-block-start: .75rem; max-width: 46ch; }
+.frentes .eyebrow:first-child { margin-block-start: 0; }
+.frentes h3 { margin-block-start: .5rem; }
+.frente-gravura :is(img, video) { width: 100%; height: auto; mix-blend-mode: multiply; }
+/* O vídeo fica sobre a imagem, vazio, e a substitui quando começa a tocar: o primeiro quadro é a própria gravura. */
+.orleanesia main .frente-gravura { --papel-x: -310px; --papel-y: -150px; display: grid; }
+.orleanesia main .frentes article + article .frente-gravura { --papel-x: -90px; --papel-y: -430px; }
+.frente-gravura > * { grid-area: 1 / 1; }
+.frente-gravura:not(.tocando) video, .frente-gravura.tocando img { visibility: hidden; }
+/* Até 80rem, o título da seção encolhe até o tamanho dos destaques: as frentes descem um degrau e continuam abaixo dele. */
+@media (max-width: 80rem) { .orleanesia main .frentes h3 { font-size: var(--type-section-title); line-height: var(--lh-section); letter-spacing: var(--ls-section); } }
+@media (min-width: 42.01rem) and (max-width: 64rem) { .orleanesia .frentes article { grid-template-columns: minmax(0, 1fr); } .orleanesia main .frente-gravura { max-width: 20rem; } }
+/* A área inteira é o link do título, com a margem de fora (--sobra). Com o mouse ou o foco do teclado nela, o título e a seta
+   respondem, a gravura se ergue e a outra área recua. No toque não há destaque, só a área maior. */
+.frentes { --sobra: min(clamp(1.5rem, 3vw, 3rem), var(--gutter)); }
+.frentes article { position: relative; }
+.frentes .secao-link::after { content: ""; position: absolute; z-index: 1; inset: 0 calc(var(--sobra) * -1); }
+.frentes .secao-link:focus-visible { outline: 0; }
+.frentes .secao-link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (min-width: 42.01rem) {
+  .frentes article:first-child .secao-link::after { inset-inline-end: 0; }
+  .frentes article + article .secao-link::after { inset-inline-start: 0; }
+}
+@media (hover: hover) {
+  .frentes article:hover .secao-link { text-decoration: underline 1px var(--link); text-underline-offset: .15em; }
+  .frentes article:hover .seta { transform: translate(.07em, -.35em); }
+  .frentes article:is(:hover, :has(:focus-visible)) .frente-gravura { --sombra: 0 1.5rem 1.8rem -.9rem rgb(20 14 8 / .55); transform: translateY(-.5rem); }
+  .frentes:has(article:hover, :focus-visible) article:not(:hover, :has(:focus-visible)) > * { opacity: .55; }
+}
+@media (prefers-reduced-motion: no-preference) { .frentes article > * { transition: opacity .25s ease-out, transform .3s ease-out, box-shadow .3s ease-out; } }
+/* Colaboradores (08/12): uma seção própria, em duas colunas. */
+@media (min-width: 42.01rem) {
+  .frentes, .colaboradores--home .pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .frentes article { grid-template-columns: 52% minmax(0, 1fr); padding-inline-end: clamp(1.5rem, 3vw, 3rem); }
+  .frentes article + article { border-top: 0; border-inline-start: 1px solid var(--rule); padding-inline: clamp(1.5rem, 3vw, 3rem) 0; }
+  .colaboradores--home .pessoas { display: grid; column-gap: clamp(2rem, 5vw, 5rem); }
+  .colaboradores--home .com-citacao { grid-column: 1 / -1; }   /* com uma citação, a pessoa ocupa a linha */
+}
 
 /* Atlas: a gravura na coluna estreita do .split, à esquerda; no celular, acima do texto. "Em breve" usa o rótulo do
    site (.eyebrow), que o .split não espaça. */
@@ -345,7 +376,7 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
     inset 0 0 0 1px rgb(140 92 52 / .22),
     inset 0 0 1.4rem rgb(170 108 55 / .2),
     inset 0 0 .3rem rgb(150 95 50 / .18),
-    0 1px 2px rgb(25 18 10 / .22), 0 .7rem 1.3rem -.7rem rgb(20 14 8 / .4);
+    0 1px 2px rgb(25 18 10 / .22), var(--sombra, 0 .7rem 1.3rem -.7rem rgb(20 14 8 / .4));
 }
 .orleanesia main figure:not(.specimen) :is(img, svg, video) {
   display: block; border: 0;

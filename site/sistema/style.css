@@ -108,10 +108,10 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 .ficha dt { font-size: var(--type-small); line-height: var(--lh-small); color: var(--link); }
 .ficha dd { margin: 0; }
 
-/* Colaboradores (colaboradores/colaboradores.py), dentro de Sobre: lista editorial, sem cartões; foto opcional. */
+/* Colaboradores (colaboradores/colaboradores.py): lista editorial, sem cartões; foto opcional. */
 .colaboradores { margin-top: var(--space-4); }
 .colaboradores > .item-others-head { margin-block-end: var(--space-2); }   /* o título "Colaboradores", com o link */
-.colaboradores--pagina { margin-top: 0; }
+:is(.colaboradores--pagina, .colaboradores--home) { margin-top: 0; }
 .colaboradores--pagina .pessoas { max-width: 46rem; }
 .colaboradores--pagina > .eyebrow:first-child { margin-top: 0; }
 .colaboradores .eyebrow { margin-block: var(--space-3) var(--space-1); }
@@ -121,6 +121,11 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 .pessoas:has(.pessoa-foto) li > div:only-child { margin-inline-start: 5rem; }   /* sem foto: o nome fica na coluna dos outros */
 .colaboradores .pessoas p { margin-top: 0; }
 .colaboradores .pessoas p + p { margin-top: .25rem; }
+/* A fala de uma pessoa (citacao, 08/12): uma frase, acima da foto e do nome, que a assinam. */
+.pessoas .com-citacao { flex-wrap: wrap; }
+.com-citacao > div { flex: 1 1 0; min-width: 0; }
+.pessoa-citacao { flex: 0 0 100%; margin: .35rem 0 .25rem; font: italic 400 var(--type-section-title)/var(--lh-section) var(--serif); text-wrap: balance; }
+.pessoa-citacao p { max-width: 34em; }
 
 @media (max-width: 42rem) {
   .split, .page-intro .split { grid-template-columns: minmax(0, 1fr); }
@@ -150,4 +155,6 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 .secao-link .seta { display: inline-block; margin-inline-start: .18em; color: var(--link); transform: translateY(-.28em); }
 .secao-link .seta svg { width: .6em; height: .6em; vertical-align: baseline; }
 .secao-link:is(:hover, :focus-visible) .seta { transform: translate(.07em, -.35em); }
-@media (prefers-reduced-motion: no-preference) { .secao-link .seta { transition: transform .2s ease-out; } }
+/* O mesmo movimento nos links do Contato e em "pós-AGI" (08/12); como a letra é menor, o passo em em é maior. */
+:is(.contact-links .text-link, .termo-link):is(:hover, :focus-visible) .seta svg { transform: translate(.14em, -.14em); }
+@media (prefers-reduced-motion: no-preference) { .secao-link .seta, :is(.contact-links .text-link, .termo-link) .seta svg { transition: transform .2s ease-out; } }
