@@ -15,3 +15,51 @@
 .formulario-aviso[data-estado="erro"] { border-left-color: var(--signal); }
 .formulario-notas { margin-block-start: var(--space-4); max-width: 46rem; font-size: var(--type-small); line-height: var(--lh-small); }
 .formulario-notas p + p { margin-block-start: .6rem; }
+/* Os pombos-correio do cerco de Paris (fig. 54 de Tissandier, 1876; créditos e preparar_pombo.py): a mesma gravura
+   repetida do pequeno ao grande, como os pombos em volta do título na capa do folheto de Dagron (1871). No celular, uma
+   fila de 8 depois das notas; a partir de 42rem, de 10; em tela larga, 15 em volta do formulário: os menores pela faixa
+   de cima e os maiores descendo pela direita em zigue-zague, até o maior, ao lado do botão. */
+.contato-pombos { display: flex; align-items: flex-end; justify-content: space-between; max-width: 46rem; margin-block-start: var(--space-4); }
+.contato-pombos img { display: block; height: auto; }
+.contato-pombos img:nth-child(n+9) { display: none; }
+.contato-pombos img:nth-child(1) { width: 3.4%; transform: rotate(-10deg); }
+.contato-pombos img:nth-child(2) { width: 4.5%; transform: rotate(-8deg); }
+.contato-pombos img:nth-child(3) { width: 5.9%; transform: rotate(-6deg); }
+.contato-pombos img:nth-child(4) { width: 8%; transform: rotate(-5deg); }
+.contato-pombos img:nth-child(5) { width: 10.5%; transform: rotate(-4deg); }
+.contato-pombos img:nth-child(6) { width: 14%; transform: rotate(-2deg); }
+.contato-pombos img:nth-child(7) { width: 18.7%; transform: rotate(-1deg); }
+.contato-pombos img:nth-child(8) { width: 24.9%; }
+@media (min-width: 42rem) {
+  .contato-pombos img:nth-child(-n+10) { display: block; }
+  .contato-pombos img:nth-child(1) { width: 2.2%; transform: rotate(-10deg); }
+  .contato-pombos img:nth-child(2) { width: 2.8%; transform: rotate(-9deg); }
+  .contato-pombos img:nth-child(3) { width: 3.6%; transform: rotate(-7deg); }
+  .contato-pombos img:nth-child(4) { width: 4.7%; transform: rotate(-6deg); }
+  .contato-pombos img:nth-child(5) { width: 6.1%; transform: rotate(-5deg); }
+  .contato-pombos img:nth-child(6) { width: 8%; transform: rotate(-4deg); }
+  .contato-pombos img:nth-child(7) { width: 10.4%; transform: rotate(-3deg); }
+  .contato-pombos img:nth-child(8) { width: 13.5%; transform: rotate(-2deg); }
+  .contato-pombos img:nth-child(9) { width: 17.5%; transform: rotate(-1deg); }
+  .contato-pombos img:nth-child(10) { width: 22.8%; transform: none; }
+}
+@media (min-width: 75rem) {
+  .contato-corpo { position: relative; }
+  .contato-pombos { position: absolute; inset: 0; max-width: none; margin: 0; display: block; pointer-events: none; }
+  .contato-pombos img, .contato-pombos img:nth-child(n) { display: block; position: absolute; }
+  .contato-pombos img:nth-child(1) { width: 0.9rem; left: calc(46rem * 0.08); top: -1.6rem; transform: rotate(-6deg); }
+  .contato-pombos img:nth-child(2) { width: 1.1rem; left: calc(46rem * 0.19); top: -2.1rem; transform: rotate(-3deg); }
+  .contato-pombos img:nth-child(3) { width: 1.35rem; left: calc(46rem * 0.3); top: -2.5rem; transform: rotate(-7deg); }
+  .contato-pombos img:nth-child(4) { width: 1.65rem; left: calc(46rem * 0.42); top: -2.7rem; transform: rotate(-2deg); }
+  .contato-pombos img:nth-child(5) { width: 2rem; left: calc(46rem * 0.55); top: -2.9rem; transform: rotate(-5deg); }
+  .contato-pombos img:nth-child(6) { width: 2.45rem; left: calc(46rem * 0.69); top: -3rem; transform: rotate(-1deg); }
+  .contato-pombos img:nth-child(7) { width: 3rem; left: calc(46rem * 0.84); top: -3.1rem; transform: rotate(-4deg); }
+  .contato-pombos img:nth-child(8) { width: 3.6rem; left: calc(46rem + (100% - 46rem) * 0.12 - 1.8rem); top: -2.6rem; transform: rotate(3deg); }
+  .contato-pombos img:nth-child(9) { width: 4.4rem; left: calc(46rem + (100% - 46rem) * 0.34 - 2.2rem); top: 0; transform: rotate(-2deg); }
+  .contato-pombos img:nth-child(10) { width: 5.4rem; left: calc(46rem + (100% - 46rem) * 0.2 - 2.7rem); top: 4rem; transform: rotate(4deg); }
+  .contato-pombos img:nth-child(11) { width: 6.6rem; left: calc(46rem + (100% - 46rem) * 0.46 - 3.3rem); top: 8rem; transform: rotate(-1deg); }
+  .contato-pombos img:nth-child(12) { width: 8rem; left: calc(46rem + (100% - 46rem) * 0.28 - 4rem); top: 13rem; transform: rotate(2deg); }
+  .contato-pombos img:nth-child(13) { width: 9.8rem; left: calc(46rem + (100% - 46rem) * 0.55 - 4.9rem); top: 18.5rem; transform: rotate(-1deg); }
+  .contato-pombos img:nth-child(14) { width: 12rem; left: calc(46rem + (100% - 46rem) * 0.38 - 6rem); top: 25rem; transform: rotate(1deg); }
+  .contato-pombos img:nth-child(15) { width: 15rem; left: calc(46rem + (100% - 46rem) * 0.56 - 7.5rem); top: 33rem; transform: none; }
+}

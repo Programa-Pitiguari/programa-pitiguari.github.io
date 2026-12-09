@@ -111,11 +111,6 @@
 .orleanesia .opening-about::before,
 .orleanesia .opening-about > .galho-binario { top: 0; transform: translateY(-50%); height: clamp(.95rem, .5rem + 1.5vw, 1.85rem); }
 .orleanesia .opening-about::before { background-image: url("web/galho-sobre-peca.webp"); }
-/* A base do caule de 59998 encadeada: entrenós claros entre anéis escuros, centrada sobre a linha. */
-.orleanesia .experiment-plate { padding-block-start: clamp(3.25rem, 7.5vw, 6.5rem); }
-.orleanesia .experiment-plate::before,
-.orleanesia .experiment-plate > .galho-binario { top: 0; transform: translateY(-50%); height: clamp(.95rem, .5rem + 1.5vw, 1.85rem); }
-.orleanesia .experiment-plate::before { background-image: url("web/galho-experimentos-peca.webp"); }
 .orleanesia .project-index { border-bottom: 0; }
 .galho-ativo::before { visibility: hidden; }
 .galho-binario > canvas { position: absolute; left: 0; top: 0; display: block; }
