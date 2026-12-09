@@ -114,9 +114,7 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 /* Colaboradores (colaboradores/colaboradores.py): lista editorial, sem cartões; foto opcional. */
 .colaboradores { margin-top: var(--space-4); }
 .colaboradores > .item-others-head { margin-block-end: var(--space-2); }   /* o título "Colaboradores", com o link */
-:is(.colaboradores--pagina, .colaboradores--home) { margin-top: 0; }
-.colaboradores--pagina .pessoas { max-width: 46rem; }
-.colaboradores--pagina > .eyebrow:first-child { margin-top: 0; }
+.colaboradores--home { margin-top: 0; }
 .colaboradores .eyebrow { margin-block: var(--space-3) var(--space-1); }
 .pessoas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .pessoas li { display: flex; gap: 1rem; align-items: start; padding-block: .9rem; border-bottom: 1px solid var(--rule); }
@@ -125,13 +123,30 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 .colaboradores .pessoas p { margin-top: 0; }
 .pessoas li > div { min-width: 0; }   /* 09/12: sem isso, o texto não encolhe abaixo da palavra mais longa e, com o texto ampliado, o nome empurra a linha para fora da tela */
 .colaboradores .pessoas p + p { margin-top: .25rem; }
-/* A minibiografia (biografia, 09/12), só na página de Colaboradores: o parágrafo de leitura, abaixo do nome e da identificação. */
-.colaboradores .pessoas p.pessoa-biografia { margin-top: .6rem; max-width: 40em; }
 /* A fala de uma pessoa (citacao, 08/12): uma frase, acima da foto e do nome, que a assinam. */
 .pessoas .com-citacao { flex-wrap: wrap; }
 .com-citacao > div { flex: 1 1 0; min-width: 0; }
 .pessoa-citacao { flex: 0 0 100%; margin: .35rem 0 .25rem; font: italic 400 var(--type-section-title)/var(--lh-section) var(--serif); text-wrap: balance; }
 .pessoa-citacao p { max-width: 34em; }
+/* Quem somos (colaboradores.html, desde 09/12; a opção B, escolhida pelo responsável): uma faixa de largura total por
+   pessoa, alternando o papel e o papel claro, com a foto ora à esquerda, ora à direita; a área de pesquisa como rótulo,
+   o nome no tamanho dos títulos de página, a fala e a minibiografia. As fotos têm 128 px (8rem). */
+.pessoa-faixa { padding-block: var(--space-5); }
+.pessoa-faixa:nth-child(even) { background: var(--paper-raised); }
+.pessoa-faixa > .wrap { display: grid; gap: var(--space-3) var(--space-5); align-items: start; }
+.pessoa-faixa > .wrap > div { min-width: 0; }
+.pessoa-retrato { display: block; width: 8rem; height: 8rem; object-fit: cover; border: 1px solid var(--rule); }
+.pessoa-area { margin: 0; font: 400 var(--type-small)/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--paper-link); }
+.pessoa-nome { margin: .35rem 0 0; font-size: var(--type-page-title); line-height: 1.1; }
+.pessoa-faixa p:not(.pessoa-area, .meta) { margin: .75rem 0 0; max-width: 40em; }
+.pessoa-fala { margin: var(--space-3) 0 var(--space-1); max-width: 24em; font: italic 400 var(--type-section-title)/var(--lh-section) var(--serif); text-wrap: balance; }
+.pessoa-faixa .pessoa-fala p { margin: 0; }
+@media (min-width: 48rem) {
+  .pessoa-faixa > .wrap:has(> .pessoa-retrato) { grid-template-columns: 8rem minmax(0, 40rem); }
+  .pessoa-faixa:nth-child(even) > .wrap:has(> .pessoa-retrato) { grid-template-columns: minmax(0, 40rem) 8rem; justify-content: end; }
+  .pessoa-faixa:nth-child(even) .pessoa-retrato { order: 2; }
+}
+.section.pessoas-volta { padding-block: var(--space-3) var(--space-4); }
 
 @media (max-width: 42rem) {
   .split, .page-intro .split { grid-template-columns: minmax(0, 1fr); }
