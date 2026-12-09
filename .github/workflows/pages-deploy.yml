@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # submodules: true
@@ -37,7 +37,7 @@ jobs:
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
 
       - name: Check export
         # site/ is the static export built by Astro in the Pitiguari lab (react/dist), validated there before the commit.
@@ -48,11 +48,13 @@ jobs:
           test -f site/sitemap.xml
           test "$(cat site/CNAME)" = "pitiguari.org"
           if find site -name "*.py" -o -name "*.blend" -o -name "historico.json" | grep -q .; then echo "internal file in site/"; exit 1; fi
+          if find site -name ".*" ! -path site/.nojekyll | grep -q .; then echo "hidden file in site/"; exit 1; fi
 
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "site"
+          include-hidden-files: true # .nojekyll
 
   deploy:
     environment:
@@ -63,4 +65,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
