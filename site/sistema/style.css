@@ -121,6 +121,8 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 .pessoas:has(.pessoa-foto) li > div:only-child { margin-inline-start: 5rem; }   /* sem foto: o nome fica na coluna dos outros */
 .colaboradores .pessoas p { margin-top: 0; }
 .colaboradores .pessoas p + p { margin-top: .25rem; }
+/* A minibiografia (biografia, 09/12), só na página de Colaboradores: o parágrafo de leitura, abaixo do nome e da identificação. */
+.colaboradores .pessoas p.pessoa-biografia { margin-top: .6rem; max-width: 40em; }
 /* A fala de uma pessoa (citacao, 08/12): uma frase, acima da foto e do nome, que a assinam. */
 .pessoas .com-citacao { flex-wrap: wrap; }
 .com-citacao > div { flex: 1 1 0; min-width: 0; }
