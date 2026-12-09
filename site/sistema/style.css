@@ -44,6 +44,8 @@ body, .paper { --link: var(--paper-link); --focus: var(--paper-link); --rule: va
 .masthead nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 clamp(.65rem, 2vw, 1.75rem); margin-inline-start: auto; }
 .masthead nav a { color: inherit; font-size: var(--type-small); padding-block: .4rem; text-decoration-thickness: 1px; text-decoration-line: none; }
 .masthead nav a:is(:hover,[aria-current="page"],[aria-current="location"]) { text-decoration-line: underline; text-decoration-color: var(--signal); }
+/* Com "Quem somos" (09/12), os cinco itens cabem numa linha até 360 px com o espaço menor; em 320 px, Contato vai para a segunda linha. */
+@media (max-width: 24rem) { .masthead nav { column-gap: .4rem; } }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.2rem; margin-top: 1.9rem; }
 .action { display: inline-flex; align-items: center; justify-content: center; min-height: 2.8rem; padding: .65rem .95rem; border: 1px solid currentColor; font: 600 var(--type-small)/var(--lh-small) var(--sans); text-decoration: none; }
 .action--primary { color: var(--ink); background: var(--signal); border-color: var(--signal); }
