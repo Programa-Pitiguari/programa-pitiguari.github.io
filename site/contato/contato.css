@@ -7,3 +7,11 @@
 .campo textarea { resize: vertical; }
 .formulario .action { cursor: pointer; }
 @media (max-width: 42rem) { .formulario { grid-template-columns: minmax(0, 1fr); } }
+/* O campo que só robô preenche: fora da tela, do teclado e dos leitores de tela. */
+.campo--site { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+.formulario-aviso:empty { display: none; }
+.formulario .action[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.formulario-aviso { max-width: none; padding: .8rem 1rem; border-left: .25rem solid var(--canopy); background: var(--paper-raised); }
+.formulario-aviso[data-estado="erro"] { border-left-color: var(--signal); }
+.formulario-notas { margin-block-start: var(--space-4); max-width: 46rem; font-size: var(--type-small); line-height: var(--lh-small); }
+.formulario-notas p + p { margin-block-start: .6rem; }

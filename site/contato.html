@@ -104,13 +104,19 @@
 </header>
 <section class="section paper" aria-label="Formulário de contato">
   <div class="wrap">
-    <form class="formulario" action="mailto:contato@pitiguari.org" method="get" data-contato>
+    <form class="formulario" action="mailto:contato@pitiguari.org" method="get" data-contato data-servico="https://api.pitiguari.org/v1/contact" data-chave="0x4AAAAAAGmv4bqR585tsF9E">
       <p class="campo"><label for="contato-nome">Nome</label><input id="contato-nome" type="text" autocomplete="name" maxlength="120" required></p>
       <p class="campo"><label for="contato-email">E-mail</label><input id="contato-email" type="email" autocomplete="email" maxlength="200" required></p>
       <p class="campo campo--inteiro"><label for="contato-assunto">Assunto</label><input id="contato-assunto" name="subject" type="text" maxlength="150" required></p>
       <p class="campo campo--inteiro"><label for="contato-mensagem">Mensagem</label><textarea id="contato-mensagem" name="body" rows="8" maxlength="1200" required></textarea></p>
-      <p class="campo--inteiro"><button class="action action--primary" type="submit">Continuar no e-mail</button></p>
+      <p class="campo--site" aria-hidden="true"><label for="contato-site">Não preencha</label><input id="contato-site" type="text" tabindex="-1" autocomplete="off"></p>
+      <div class="campo--inteiro"><div data-verificacao></div><button class="action action--primary" type="submit">Continuar no e-mail</button></div>
+      <p class="campo--inteiro formulario-aviso" role="status" data-aviso></p>
     </form>
+    <div class="formulario-notas">
+      <p>Se preferir, escreva direto para <a href="mailto:contato@pitiguari.org">contato@pitiguari.org</a>.</p>
+      <p data-privacidade hidden>A mensagem chega ao Pitiguari por e-mail, e o site não guarda cópia. A proteção contra robôs é o Turnstile, da Cloudflare, carregado quando você começa a preencher (<a href="https://www.cloudflare.com/turnstile-privacy-policy/">política de privacidade</a>).</p>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer night"><div class="wrap"><p class="meta">Programa Pitiguari · Laboratório independente</p><nav aria-label="Institucional"><a href="index.html#sobre">Sobre</a><a href="colaboradores.html">Colaboradores</a><a href="creditos.html">Créditos</a><a href="codigo-de-conduta.html">Código de conduta</a><a href="contato.html" aria-current="page">Contato</a></nav><p class="meta copyright">Copyright © 2026 Pitiguari</p></div></footer></body></html>
