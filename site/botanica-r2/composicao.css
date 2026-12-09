@@ -304,6 +304,9 @@ html[data-motion="paused"] .peixe { animation-play-state: paused; }
 /* O vídeo fica sobre a imagem, vazio, e a substitui quando começa a tocar: o primeiro quadro é a própria gravura. */
 .orleanesia main .frente-gravura { --papel-x: -310px; --papel-y: -150px; display: grid; }
 .orleanesia main .frentes article + article .frente-gravura { --papel-x: -90px; --papel-y: -430px; }
+/* 09/12, texto ampliado: abaixo de 20rem (que só acontece com a fonte padrão acima de 16 px, porque a media query usa o tamanho padrão),
+   a gravura vai para cima do texto; ao lado, a coluna do texto ficava estreita demais para as palavras. No tamanho normal, nada muda. */
+@media (max-width: 19.99rem) { .orleanesia .frentes article { grid-template-columns: minmax(0, 1fr); } .orleanesia main .frente-gravura { max-width: 75%; } }
 .frente-gravura > * { grid-area: 1 / 1; }
 .frente-gravura:not(.tocando) video, .frente-gravura.tocando img { visibility: hidden; }
 /* Até 80rem, o título da seção encolhe até o tamanho dos destaques: as frentes descem um degrau e continuam abaixo dele. */

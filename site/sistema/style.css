@@ -5,7 +5,7 @@ html { scroll-padding-top: 6rem; }
 /* Os links para uma seção deslizam até ela, salvo com movimento reduzido ou com as animações pausadas. */
 @media (prefers-reduced-motion: no-preference) { html:not([data-motion="paused"]) { scroll-behavior: smooth; } }
 :root { --altura-menu: 4.4rem; }   /* altura do menu fixo: a folga do que fica preso abaixo dele */
-body { margin: 0; color: var(--ink); background: var(--paper); font: var(--type-body)/var(--lh-body) var(--sans); }
+body { margin: 0; color: var(--ink); background: var(--paper); font: var(--type-body)/var(--lh-body) var(--sans); overflow-wrap: break-word; }   /* break-word (09/12): uma palavra mais larga que a linha (texto ampliado: "Grundsatzprogramm", endereços) quebra em vez de estourar a tela; não muda larguras mínimas nem o tamanho normal */
 /* Páginas curtas: a página ocupa pelo menos a altura da tela e o main cresce, então o rodapé fica no pé da tela, no
    fluxo normal, sem faixa de papel embaixo. Só nas páginas com o rodapé institucional (a bancada do pathfinding tem
    layout próprio). */
@@ -59,6 +59,7 @@ body, .paper { --link: var(--paper-link); --focus: var(--paper-link); --rule: va
 .opening-heading .standfirst { max-width: 34ch; }
 
 .text-link { display: inline-block; padding-block: .3rem; font-weight: 600; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }   /* 09/12: um endereço mais largo que a coluna (texto ampliado) quebra em vez de estourar */
 .text-link:hover { text-decoration-thickness: .14em; }
 
 .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
@@ -122,6 +123,7 @@ dl.ficha { display: grid; grid-template-columns: minmax(7.5rem, max-content) min
 .pessoa-foto { width: 4rem; height: 4rem; object-fit: cover; flex: none; border: 1px solid var(--rule); }
 .pessoas:has(.pessoa-foto) li > div:only-child { margin-inline-start: 5rem; }   /* sem foto: o nome fica na coluna dos outros */
 .colaboradores .pessoas p { margin-top: 0; }
+.pessoas li > div { min-width: 0; }   /* 09/12: sem isso, o texto não encolhe abaixo da palavra mais longa e, com o texto ampliado, o nome empurra a linha para fora da tela */
 .colaboradores .pessoas p + p { margin-top: .25rem; }
 /* A minibiografia (biografia, 09/12), só na página de Colaboradores: o parágrafo de leitura, abaixo do nome e da identificação. */
 .colaboradores .pessoas p.pessoa-biografia { margin-top: .6rem; max-width: 40em; }

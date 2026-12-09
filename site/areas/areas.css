@@ -11,6 +11,7 @@
 .item-others.wrap { margin-block-start: clamp(2.5rem, 6vw, 5rem); }
 .item-others-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block-end: 1.1rem; }
 .item-others-head .text-link { margin-top: 0; }
+.item-others-head > :is(h2, h3) { min-width: 0; }   /* 09/12: sem isso, o item flex não encolhe abaixo da palavra mais longa e, com o texto a 200%, "Colaboradores" estoura a tela */
 
 /* Uma linha por item; a linha inteira é o link para a área. Cada linha é uma grade própria, então as colunas
    não podem depender do conteúdo (auto, min-content): só frações de largura zero alinham todas as linhas.

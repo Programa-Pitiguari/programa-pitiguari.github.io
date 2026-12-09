@@ -148,6 +148,14 @@ function vigiar(item, elemento, video) {
     item.visivel = e.isIntersecting && e.intersectionRect.height > 0;
     if (item.visivel) rever();
   }).observe(video);
+  // O reproduzir.js avisa logo antes de dar a fonte a um vídeo que está na tela. Os avisos dos observadores chegam em
+  // qualquer ordem, entre eles e com o do reproduzir.js (P-17): sob carga, o "perto" daqui pode vir depois, e o vídeo
+  // receberia a fonte comum antes da vaga (AUD-06; com a vaga, o empacotado viria depois, o bicho baixado duas vezes).
+  // Então decide aqui, antes da fonte: o bicho está na tela, logo perto. Com vaga, conceder() troca data-src agora.
+  video.addEventListener("pitiguari:fonte", () => {
+    item.visivel = true;
+    if (item.elegivel) rever(); else marcar(true);
+  });
   // Já perto ao carregar: decide agora, antes de o reproduzir.js dar a fonte ao vídeo.
   const r = elemento.getBoundingClientRect();
   if (r.width && r.height && r.bottom > -innerHeight * .5 && r.top < innerHeight * 1.5) {

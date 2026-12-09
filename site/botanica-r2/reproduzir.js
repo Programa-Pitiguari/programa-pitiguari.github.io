@@ -11,7 +11,12 @@ function sync() {
   const paused = isPaused();
   for (const video of videos) {
     if (visible.has(video) && !document.hidden && !paused) {
-      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+      if (!video.hasAttribute("src")) {
+        // Avisa antes de dar a fonte: o binario.js decide a vaga agora e, se houver, troca data-src para o vídeo
+        // empacotado, sem depender da ordem dos observadores (binario.js, vigiar()).
+        video.dispatchEvent(new Event("pitiguari:fonte"));
+        video.src = video.dataset.src;
+      }
       video.play().catch(() => {});
     } else video.pause();
   }
