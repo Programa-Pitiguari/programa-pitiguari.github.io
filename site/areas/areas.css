@@ -60,3 +60,9 @@
   .item-list a { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "title" "area" "summary"; }
   .item-list-summary { margin-top: .45rem; }
 }
+
+/* O cabeçalho das páginas de área (14/12): em telas largas, o texto ocupa a metade esquerda e a direita fica
+   reservada a uma imagem (vazia enquanto não houver). Abaixo de 64rem, a medida de sempre (.standfirst, 46ch). */
+@media (min-width: 64rem) {
+  .page-intro--area .wrap > * { max-width: calc(50% - var(--space-4) / 2); }
+}
